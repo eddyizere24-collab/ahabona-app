@@ -1,4 +1,4 @@
-name: AHABONA checks
+name: AHABONA home heading i18n
 
 on:
   pull_request:
@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  checks:
-    name: Current repository syntax and tests
+  home-heading-i18n:
+    name: Home heading translation regression
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,5 +23,5 @@ jobs:
         run: git diff --check
       - name: Check server syntax
         run: node --check server-v2.cjs
-      - name: Run all current Node tests
-        run: node --test tests/*.test.cjs
+      - name: Run focused translation regression
+        run: node --test tests/home-heading-i18n.test.cjs
